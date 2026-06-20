@@ -37,26 +37,5 @@ namespace CRUDMahasiswaADO
             }
         }        
 
-        private void Form3_Load(object sender, EventArgs e)
-        {
-            LoadReport();
-        }
-
-        private void LoadReport()
-        {
-           
-        }
-
-
-        protected override void OnFormClosed(FormClosedEventArgs e)
-        {
-            base.OnFormClosed(e);
-            listMahasiswa?.Dispose();
-        }
-
-        private void crystalReportViewer1_Load(object sender, EventArgs e)
-        {
-
-        }
-    }
+ 
 }
