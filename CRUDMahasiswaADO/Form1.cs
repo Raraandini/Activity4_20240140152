@@ -46,3 +46,23 @@ namespace CRUDMahasiswaADO
             return localIP;
         }
 
+        public string GetConnectionString()
+        {
+            string connectionString = $"Data Source={GetLocalIPAddress()};Initial Catalog=DBAkademikADO;User ID=sa;Password=PasswordSA;";
+            return connectionString;
+        }
+
+        SqlConnection conn;
+
+        public void DAL()
+        {
+            conn = new SqlConnection(GetConnectionString());
+        }
+        private void Form1_Load(object sender, EventArgs e)
+        {
+            DataTable dt = dbLogic.GetMhs(); bindingSource1.DataSource = dt;
+            dataGridView1.DataSource = bindingSource1;
+            bindingNavigator1.BindingSource = bindingSource1;
+        }
+
+       
