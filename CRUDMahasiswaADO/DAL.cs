@@ -59,6 +59,7 @@ namespace CRUDMahasiswaADO
             {
                 SqlCommand command = new SqlCommand("sp_InsertMahasiswa", conn);
 
+                // INI BARIS YANG HILANG DAN BIKIN ERROR:
                 command.Transaction = trans;
 
                 command.CommandType = CommandType.StoredProcedure;
