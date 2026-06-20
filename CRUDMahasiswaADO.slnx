@@ -1,3 +1,9 @@
 <Solution>
-  <Project Path="CRUDMahasiswaADO/CRUDMahasiswaADO.csproj" />
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+  </Configurations>
+  <Project Path="CRUDMahasiswaADO/CRUDMahasiswaADO.csproj" Id="9b5e743c-79f4-4d73-bc74-edb604866b45">
+    <Platform Solution="*|x64" Project="x64" />
+  </Project>
 </Solution>
