@@ -59,52 +59,5 @@ namespace CRUDMahasiswaADO
             }
         }
 
-        private void btnLoad_Click(object sender, EventArgs e)
-        {
-            try
-            {
-                if (conn.State == ConnectionState.Closed)
-                {
-                    conn.Open();
-                }
-
-                SqlCommand cmd = new SqlCommand("sp_Report", conn);
-                cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.Add("@inProdi", SqlDbType.VarChar, 50).Value = cmbProdi.SelectedValue;
-                cmd.Parameters.Add("@inTglMsuk", SqlDbType.VarChar, 4).Value = dtpTanggalMasuk.Value.Year.ToString();
-
-                da = new SqlDataAdapter(cmd);
-
-                dtMahasiswa = new DataTable();
-                da.Fill(dtMahasiswa);
-
-                dataGridView1.DataSource = dtMahasiswa;
-
-                if (dtMahasiswa.Rows.Count > 0)
-                {
-                    btnCetak.Enabled = true;
-                }
-                else
-                {
-                    btnCetak.Enabled = false;
-                    MessageBox.Show("Data tidak ditemukan");
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Gagal load data: " + ex.Message);
-            }
-        }
-
-        private void label2_Click(object sender, EventArgs e)
-        {
-           
-        }
-        private void btnCetak_Click(object sender, EventArgs e)
-        {
-            Form3 frm3 = new Form3(cmbProdi.SelectedValue.ToString(), dtpTanggalMasuk.Value);
-            frm3.Show();
-            this.Hide();
-        }
-    }
+    
 }
